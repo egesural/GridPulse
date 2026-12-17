@@ -1,0 +1,204 @@
+{
+  "model_version": "1.0.0",
+  "trained_at_utc": "2026-12-14T03:21:35Z",
+  "region": "PJM East (PJME) \u2014 Mid-Atlantic U.S.",
+  "load_series": "PJME hourly load (MW), PJM Interconnection via public Hourly Energy Consumption dataset",
+  "weather_source": "Open-Meteo Historical Weather API (ERA5), weighted mean of Philadelphia, Newark, Baltimore, Washington DC",
+  "load_center": {
+    "name": "Philadelphia, PA (PJM East)",
+    "latitude": 39.9526,
+    "longitude": -75.1652
+  },
+  "weather_points": [
+    {
+      "name": "Philadelphia",
+      "latitude": 39.9526,
+      "longitude": -75.1652,
+      "weight": 0.35
+    },
+    {
+      "name": "Newark",
+      "latitude": 40.7357,
+      "longitude": -74.1724,
+      "weight": 0.25
+    },
+    {
+      "name": "Baltimore",
+      "latitude": 39.2904,
+      "longitude": -76.6122,
+      "weight": 0.2
+    },
+    {
+      "name": "Washington DC",
+      "latitude": 38.9072,
+      "longitude": -77.0369,
+      "weight": 0.2
+    }
+  ],
+  "timezone": "America/New_York",
+  "features": [
+    "temp_c",
+    "hdd",
+    "cdd",
+    "apparent_temp_c",
+    "humidity",
+    "wind_speed_kmh",
+    "solar_wm2",
+    "temp_roll24_mean",
+    "temp_delta24",
+    "hour_sin",
+    "hour_cos",
+    "dow_sin",
+    "dow_cos",
+    "month_sin",
+    "month_cos",
+    "is_weekend",
+    "is_holiday"
+  ],
+  "quantiles": {
+    "p10": 0.1,
+    "p50": 0.5,
+    "p90": 0.9
+  },
+  "nominal_coverage": 0.8,
+  "cqr_offset_mw": 340.09,
+  "splits": {
+    "train": [
+      "2014-01-01 00:00:00",
+      "2017-03-18 09:00:00",
+      28130
+    ],
+    "calibration": [
+      "2017-03-18 10:00:00",
+      "2017-11-24 13:00:00",
+      6028
+    ],
+    "test": [
+      "2017-11-24 14:00:00",
+      "2018-08-02 19:00:00",
+      6028
+    ]
+  },
+  "peak_stress_threshold_mw": 43314.6,
+  "uncertainty_width_thresholds_mw": {
+    "p33": 2260.0,
+    "p67": 2875.0
+  },
+  "feature_stats": {
+    "apparent_temp_c": {
+      "min": -26.12,
+      "max": 40.73,
+      "p01": -17.59,
+      "p99": 34.54
+    },
+    "cdd": {
+      "min": 0.0,
+      "max": 17.13,
+      "p01": 0.0,
+      "p99": 13.067
+    },
+    "dow_cos": {
+      "min": -0.901,
+      "max": 1.0,
+      "p01": -0.901,
+      "p99": 1.0
+    },
+    "dow_sin": {
+      "min": -0.975,
+      "max": 0.975,
+      "p01": -0.975,
+      "p99": 0.975
+    },
+    "hdd": {
+      "min": 0.0,
+      "max": 37.96,
+      "p01": 0.0,
+      "p99": 29.687
+    },
+    "hour_cos": {
+      "min": -1.0,
+      "max": 1.0,
+      "p01": -1.0,
+      "p99": 1.0
+    },
+    "hour_sin": {
+      "min": -1.0,
+      "max": 1.0,
+      "p01": -1.0,
+      "p99": 1.0
+    },
+    "humidity": {
+      "min": 19.5,
+      "max": 100.0,
+      "p01": 30.1,
+      "p99": 98.286
+    },
+    "is_holiday": {
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0
+    },
+    "is_weekend": {
+      "min": 0.0,
+      "max": 1.0,
+      "p01": 0.0,
+      "p99": 1.0
+    },
+    "month_cos": {
+      "min": -1.0,
+      "max": 1.0,
+      "p01": -1.0,
+      "p99": 1.0
+    },
+    "month_sin": {
+      "min": -1.0,
+      "max": 1.0,
+      "p01": -1.0,
+      "p99": 1.0
+    },
+    "solar_wm2": {
+      "min": 0.0,
+      "max": 1003.95,
+      "p01": 0.0,
+      "p99": 875.607
+    },
+    "temp_c": {
+      "min": -19.66,
+      "max": 35.43,
+      "p01": -11.387,
+      "p99": 31.367
+    },
+    "temp_delta24": {
+      "min": -26.62,
+      "max": 17.7,
+      "p01": -11.56,
+      "p99": 9.947
+    },
+    "temp_roll24_mean": {
+      "min": -15.478,
+      "max": 29.905,
+      "p01": -10.003,
+      "p99": 28.277
+    },
+    "wind_speed_kmh": {
+      "min": 0.94,
+      "max": 38.65,
+      "p01": 3.203,
+      "p99": 28.56
+    }
+  },
+  "xgb_params": {
+    "n_estimators": 700,
+    "learning_rate": 0.04,
+    "max_depth": 7,
+    "min_child_weight": 5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "tree_method": "hist",
+    "objective": "reg:quantileerror",
+    "random_state": 42
+  },
+  "xgboost_version": "3.4.1"
+}
