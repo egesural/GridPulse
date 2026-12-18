@@ -39,23 +39,16 @@ The Streamlit dashboard has three tabs:
 
 ## 2. Where it runs
 
-| Service | Local URL | Hosted URL (fill in after deploying) |
+GridPulse runs locally on your own machine as two processes (setup steps are in section 4):
+
+| Service | URL | What it does |
 |---|---|---|
-| FastAPI server | http://localhost:8000 (docs at `/docs`) | `https://<your-service>.onrender.com` |
-| Streamlit client | http://localhost:8501 | `https://<your-app>.streamlit.app` |
+| FastAPI server | http://localhost:8000 (interactive docs at `/docs`) | Loads the trained models and serves forecasts |
+| Streamlit client | http://localhost:8501 | The dashboard you open in the browser |
 
-**Deploy the API on Render:** create a *Web Service* from this repo, or use the included `render.yaml` blueprint.
-- Build command: `pip install -r server/requirements.txt`
-- Start command: `uvicorn server.main:app --host 0.0.0.0 --port $PORT`
-- Environment: `PYTHON_VERSION=3.12.8`
+The dashboard reaches the server via the `API_URL` environment variable (default `http://localhost:8000`). It pulls the live weather forecast from Open-Meteo, so it needs an internet connection. If Open-Meteo can't be reached, it falls back to the last 48 hours of real 2018 data saved in the repo.
 
-Render provides `PORT`. Model artifacts load from the repo at startup, so the service does not retrain.
-
-**Deploy the client on Streamlit Community Cloud:** create a new app from this repo with main file `client/app.py`. Streamlit Cloud installs `client/requirements.txt` automatically. Under *Settings → Secrets*, add:
-```toml
-API_URL = "https://<your-service>.onrender.com"
-```
-Note that Render free instances sleep when idle, so the first request can take about 30–60 s.
+**Optional: hosting it online.** The app isn't deployed, but it's set up for it. The repo includes a `render.yaml` blueprint for the API on Render (start command `uvicorn server.main:app --host 0.0.0.0 --port $PORT`). The client can run on Streamlit Community Cloud with main file `client/app.py` and `API_URL` set as a secret pointing to the hosted API.
 
 ## 3. What is in the repository
 
